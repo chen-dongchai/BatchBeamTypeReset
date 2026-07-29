@@ -22,6 +22,8 @@ namespace BatchTypeReset
         private List<System.Windows.Forms.TextBox> _textBox = new List<System.Windows.Forms.TextBox> ();
         private Dictionary<System.Windows.Forms.TextBox, System.Windows.Forms.ComboBox> _parametercontrol = new Dictionary<System.Windows.Forms.TextBox, System.Windows.Forms.ComboBox>();
         private List<string> _alltypenames = new List<string>();
+        private List<ForgeTypeId> _paraunitIds = new List<ForgeTypeId> ();
+        List<string> _paraunitstrings = new List<string> ();
         public Form2()
         {
             InitializeComponent();
@@ -59,8 +61,15 @@ namespace BatchTypeReset
 
             _textBox.Add(nametxt);
 
-            List<ForgeTypeId> paraunitsid = new List<ForgeTypeId>();
-            List<string> paraunitsstring = new List<string>();
+            List<ForgeTypeId> paraunitsid = new List<ForgeTypeId>();  //所有存在的单位的 Id ，（可以在其中加入通用单位
+            List<string> paraunitsstring = new List<string>(); // 所有存在的单位的string名，（同样检索并加入
+            List<ForgeTypeId> usualunitids = new List<ForgeTypeId> { UnitTypeId.Millimeters, UnitTypeId.Centimeters, UnitTypeId.Meters, UnitTypeId.Feet, UnitTypeId.Inches };
+            foreach (ForgeTypeId unitid in usualunitids)
+            {
+                paraunitsid.Add((unitid));
+                paraunitsstring.Add(LabelUtils.GetLabelForUnit(unitid));
+            }
+
             foreach (Parameter para in _parameters)
             {
                 if ( para.IsReadOnly == false && para.StorageType == StorageType.Double && UnitUtils.IsMeasurableSpec(para.Definition.GetDataType()))
@@ -78,8 +87,12 @@ namespace BatchTypeReset
                     
                 }
             }
-           
+            //在此处加入通用单位id和名称
+            //先创建通用id的list
             
+            _paraunitIds = paraunitsid;
+            _paraunitstrings = paraunitsstring;
+
             foreach (Parameter para in _parameters)
             {
                 if( para.IsReadOnly == false && para.StorageType == StorageType.Double && UnitUtils.IsMeasurableSpec(para.Definition.GetDataType()))
@@ -103,13 +116,13 @@ namespace BatchTypeReset
 
                     System.Windows.Forms.ComboBox cmb = new System.Windows.Forms.ComboBox();
                     cmb.DropDownStyle = ComboBoxStyle.DropDownList;
-                    object[] objects = paraunitsstring.ToArray();  
+                    object[] objects = _paraunitstrings.ToArray();          //重要bug！！！切换单位是否会真的影响到？不会影响！！！未关联！
                     cmb.Items.AddRange( objects);   
-                    foreach (string unitstring in paraunitsstring)
+                    foreach (string unitstring in _paraunitstrings)
                     {
                         if(unitstring == LabelUtils.GetLabelForUnit(para.GetUnitTypeId()))
                         {
-                            cmb.SelectedIndex=paraunitsstring.IndexOf(unitstring);
+                            cmb.SelectedIndex=_paraunitstrings.IndexOf(unitstring);
                         }
                     }
 
@@ -141,6 +154,7 @@ namespace BatchTypeReset
         public Dictionary<string,ForgeTypeId> GetUserchooseedUnit()
         {
             Dictionary<string, ForgeTypeId> dic = new Dictionary<string, ForgeTypeId> { };
+
             foreach(System.Windows.Forms.TextBox txt in _textBox)
             {
                 if(txt.Tag as string != "Name")
@@ -149,7 +163,18 @@ namespace BatchTypeReset
                     {
                         if(para.Definition.Name == txt.Tag as string)
                         {
-                            dic.Add(txt.Tag as string, para.GetUnitTypeId());   
+                            System.Windows.Forms.ComboBox cmb = _parametercontrol[txt];
+                            string selectedunit = cmb.SelectedItem as string;
+                            
+                            foreach(ForgeTypeId id in _paraunitIds)
+                            {
+                                if (LabelUtils.GetLabelForUnit(id) == selectedunit)
+                                {
+                                    dic.Add(txt.Tag as string, id);
+                                    break;
+                                }
+                            }
+                               //这里不应该返回参数的单位id，应该返回下拉框的值对应的单位id
                         }
                     }
                 }
