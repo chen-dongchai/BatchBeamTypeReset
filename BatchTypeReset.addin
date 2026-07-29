@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+        <AddIn Type="Command">
+                <Assembly>C:\ProgramData\Autodesk\Revit\Addins\2022\BatchTypeReset.dll</Assembly>
+                <AddInId>081679BB-2AA8-4B60-9CB3-98CDE2D04088</AddInId>
+                <FullClassName>RevitCommand.Revitwork</FullClassName>
+                <Text>BatchTypeReset</Text> 
+                <VendorId>NAME</VendorId>
+                <VendorDescription>Your Company Information</VendorDescription> 
+        </AddIn>
+</RevitAddIns>
