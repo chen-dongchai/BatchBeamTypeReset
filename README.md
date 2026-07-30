@@ -60,6 +60,7 @@ BatchTypeReset
 
 演示视频链接：
 https://www.bilibili.com/video/BV1vo3p6XEXx/?share_source=copy_web&vd_source=7f3ea92f098345ce31fc136c182c1d08
+
 界面截图：
 <img width="624" height="333" alt="屏幕截图 2026-07-30 104445" src="https://github.com/user-attachments/assets/43576993-d4da-4d47-b23e-de8a6bea2f1a" />
 <img width="732" height="393" alt="屏幕截图 2026-07-30 104608" src="https://github.com/user-attachments/assets/af3e7e6c-81ab-4e65-884c-16b808d47b13" />
