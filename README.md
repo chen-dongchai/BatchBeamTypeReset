@@ -224,11 +224,7 @@ https://www.bilibili.com/video/BV1vo3p6XEXx/?share_source=copy_web&vd_source=7f3
 
 🤝 计划扩展
 
-  （这么没啥卵用的插件应该不会有人催更我把）
-	
-  □ 增加参数修改日志记录（CSV 导出）
-	
-  □ 裂缝宽度验算（毕设方向）
+  （这么没啥卵用的插件还能怎么扩展？？？）
 
 
 📄 许可证
